@@ -7,14 +7,8 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.pipeline import Pipeline
 from sklearn.metrics import accuracy_score, classification_report
 
-# --------------------------------
-# Page Config
-# --------------------------------
 st.set_page_config(page_title="Sentiment Analysis", layout="centered")
 
-# --------------------------------
-# Theme Toggle
-# --------------------------------
 dark_mode = st.sidebar.toggle("🌗 Dark Mode")
 
 if dark_mode:
@@ -107,15 +101,9 @@ else:
         </style>
     """, unsafe_allow_html=True)
 
-# --------------------------------
-# Title
-# --------------------------------
 st.title("🧠 Sentiment Analysis Web App")
 st.write("Sidebar text remains unchanged in both themes")
 
-# --------------------------------
-# Sidebar Controls (UNCHANGED LOOK)
-# --------------------------------
 st.sidebar.header("Controls")
 
 uploaded_file = st.sidebar.file_uploader(
@@ -128,9 +116,6 @@ option = st.sidebar.radio(
     ("📊 Analyze CSV", "✍️ Enter Text")
 )
 
-# --------------------------------
-# Train Model
-# --------------------------------
 @st.cache_resource
 def train_model(data):
     X = data["review"]
@@ -158,9 +143,6 @@ def train_model(data):
 
     return model, accuracy, X_test, y_test, y_pred
 
-# --------------------------------
-# Main Logic
-# --------------------------------
 if uploaded_file is None:
     st.info("⬅️ Upload a CSV file from the sidebar to start")
 
